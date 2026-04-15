@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Isacolors ✨ Belleza Épica | Estilo & Glamour</title>
+
+<!-- Google Fonts + Font Awesome 6 (free) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    color: #f0f0f0;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  /* Efecto de fondo dinámico con gradientes animados en secciones clave */
+  .bg-animated {
+    position: relative;
+    background: radial-gradient(circle at 10% 20%, rgba(255, 77, 109, 0.12), rgba(10, 10, 10, 0.95));
+  }
+
+  /* header imponente con parallax y glow */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #000000dd, #1a0c0edd), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=2069&auto=format');
+    background-size: cover;
+    background-position: center 30%;
+    background-blend-mode: overlay;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease infinite alternate;
+    z-index: -2;
+  }
+
+  @keyframes slowZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(to top, #0a0a0a, transparent);
+    z-index: -1;
+  }
+
+  .hero-content {
+    z-index: 3;
+    padding: 2rem;
+    animation: floatUp 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(50px); filter: blur(8px);}
+    100% { opacity: 1; transform: translateY(0); filter: blur(0);}
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFDEE9, #FFB5C8, #FF6A88);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255, 100, 120, 0.4);
+    letter-spacing: -0.02em;
+  }
+
+  .hero p {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: 500;
+    margin-top: 1rem;
+    backdrop-filter: blur(4px);
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 60px;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .btn-glow {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 14px 38px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: linear-gradient(95deg, #ff4d6d, #ff1e4d);
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(255, 29, 72, 0.4);
+    transition: 0.25s ease;
+    border: 1px solid rgba(255,255,240,0.3);
+    backdrop-filter: blur(2px);
+  }
+
+  .btn-glow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(255, 29, 72, 0.7);
+    background: linear-gradient(95deg, #ff1e4d, #ff4d6d);
+    letter-spacing: 1px;
+  }
+
+  /* secciones generales */
+  section {
+    padding: 90px 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(120deg, #FFB7C5, #FFD966);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+  }
+
+  .section-title i {
+    color: #ff6a88;
+    margin-right: 12px;
+    background: none;
+    background-clip: unset;
+    -webkit-background-clip: unset;
+    color: #ff9aae;
+  }
+
+  /* Tarjetas de servicio con estilo brutal y lujoso */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 35px;
+    margin-top: 20px;
+  }
+
+  .service-card {
+    background: rgba(20, 20, 28, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 32px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 105, 120, 0.3);
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+  }
+
+  .service-card:hover {
+    transform: translateY(-12px);
+    border-color: #ff4d6d;
+    background: rgba(30, 30, 38, 0.95);
+    box-shadow: 0 30px 40px -12px #ff4d6d40;
+  }
+
+  .service-icon {
+    font-size: 3rem;
+    color: #ff7b9c;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+  }
+
+  .service-card p {
+    opacity: 0.8;
+    font-size: 0.95rem;
+  }
+
+  /* Galería dinámica tipo modern grid */
+  .gallery-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    transition: all 0.4s;
+    box-shadow: 0 15px 25px -12px black;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, #000000cc, transparent);
+    padding: 20px;
+    opacity: 0;
+    transition: 0.3s;
+    text-align: left;
+  }
+
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-overlay span {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+  }
+
+  /* Reservas bloque épico */
+  .reservation-block {
+    background: linear-gradient(115deg, #1a1118, #0c0b10);
+    border-radius: 60px;
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid rgba(255,77,109,0.5);
+    margin-top: 2rem;
+    box-shadow: 0 0 35px rgba(255, 77, 109, 0.2);
+  }
+
+  .reservation-block h3 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .btn-outline-gold {
+    background: transparent;
+    border: 2px solid #ff7b9c;
+    color: #ffb7c5;
+    padding: 12px 35px;
+    border-radius: 60px;
+    font-weight: bold;
+    transition: 0.2s;
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+  }
+
+  .btn-outline-gold:hover {
+    background: #ff4d6d;
+    color: white;
+    border-color: #ff4d6d;
+    box-shadow: 0 0 18px #ff4d6d;
+  }
+
+  /* mapa y contacto moderno */
+  .contact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+    margin-top: 30px;
+  }
+
+  .contact-info {
+    flex: 1;
+    background: #0f0f12;
+    border-radius: 40px;
+    padding: 2rem;
+    text-align: left;
+  }
+
+  .contact-info i {
+    width: 40px;
+    color: #ff6a88;
+    font-size: 1.5rem;
+    margin-right: 15px;
+  }
+
+  .info-line {
+    display: flex;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 1.1rem;
+  }
+
+  .map-wrapper {
+    flex: 1.3;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 30px -12px black;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: 0;
+  }
+
+  footer {
+    background: #030303;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #ff4d6d30;
+  }
+
+  .social-icons a {
+    color: #ffb7c5;
+    margin: 0 15px;
+    font-size: 1.7rem;
+    transition: 0.2s;
+    display: inline-block;
+  }
+
+  .social-icons a:hover {
+    color: #ff4d6d;
+    transform: scale(1.2);
+  }
+
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #25D366;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.5);
+    transition: 0.25s;
+    z-index: 999;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.12);
+    background: #20b859;
+    box-shadow: 0 8px 28px #25D366;
+  }
+
+  /* animación scroll fade más potente */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* efectos extra */
+  @media (max-width: 780px) {
+    section {
+      padding: 60px 20px;
+    }
+    .section-title {
+      font-size: 2rem;
+    }
+    .reservation-block {
+      padding: 2rem 1rem;
+    }
+    .contact-grid {
+      flex-direction: column;
+    }
+  }
+
+  /* estilo para el botón flotante animación sutil */
+  .fa-sparkle {
+    animation: pulseGlow 1.5s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0% { text-shadow: 0 0 0px #ff4d6d; }
+    100% { text-shadow: 0 0 10px #ff4d6d; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>✨ ISACOLORS ✨</h1>
+    <p><i class="fas fa-crown"></i> Belleza que inspira, estilo que transforma <i class="fas fa-sparkle"></i></p>
+    <a href="https://wa.me/593987595039" class="btn-glow"><i class="fab fa-whatsapp"></i> RESERVAR EXPERIENCIA</a>
+  </div>
+</header>
+
+<main>
+  <!-- About section con glamour -->
+  <section class="fade-up">
+    <div class="section-title"><i class="fas fa-star-of-life"></i> El arte de brillar</div>
+    <div style="max-width: 850px; margin: 0 auto; text-align: center; background: rgba(255,245,240,0.03); padding: 2rem; border-radius: 48px;">
+      <p style="font-size: 1.3rem; font-weight: 300; line-height: 1.5;">✨ Más de 15 años creando looks únicos. En Isacolors cada cliente vive una experiencia sensorial, con técnicas vanguardistas y productos premium. ¡Tu mejor versión empieza aquí!</p>
+      <div style="margin-top: 25px;"><i class="fas fa-hand-sparkles" style="font-size: 2rem; color: #ff9aae;"></i> <i class="fas fa-scissors" style="font-size: 2rem; margin-left: 15px;"></i></div>
+    </div>
+  </section>
+
+  <!-- Servicios next level -->
+  <section class="fade-up">
+    <div class="section-title"><i class="fas fa-magic"></i> Servicios Épicos</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-cut"></i></div>
+        <h3> Corte de autor</h3>
+        <p>Personalizado + tendencia, realzamos tu esencia.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-fill-drip"></i></div>
+        <h3>Colorimetría mágica</h3>
+        <p>Tintes, balayage, fantasía y efecto holográfico.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-leaf"></i></div>
+        <h3>Tratamientos elite</h3>
+        <p>Botox capilar, keratina, hidratación extrema.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-feather-alt"></i></div>
+        <h3>Peinados de impacto</h3>
+        <p>Bodas, graduaciones, looks de pasarela.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-spa"></i></div>
+        <h3>Maquillaje profesional</h3>
+        <p>Realza tu belleza con técnicas HD.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-gem"></i></div>
+        <h3>Asesoría de estilo</h3>
+        <p>Cambia de look con confianza total.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería moderna con imágenes de Unsplash reales y variadas (temática belleza) -->
+  <section class="fade-up">
+    <div class="section-title"><i class="fas fa-images"></i> Nuestro Glamour en imágenes</div>
+    <div class="gallery-modern">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1560869713-da9c6d5d5e7b?w=600&auto=format" alt="color de cabello vibrante">
+        <div class="gallery-overlay"><span>💜 Color fantasía</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&auto=format" alt="corte moderno">
+        <div class="gallery-overlay"><span>✂️ Corte texturizado</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format" alt="tratamiento lujo">
+        <div class="gallery-overlay"><span>✨ Brillo extremo</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&auto=format" alt="peinado recogido">
+        <div class="gallery-overlay"><span>👑 Novias & eventos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservas bloque impactante -->
+  <section class="fade-up">
+    <div class="reservation-block">
+      <i class="fas fa-calendar-check" style="font-size: 3rem; color: #ff6a88; margin-bottom: 0.5rem; display: inline-block;"></i>
+      <h3>¿Lista para brillar? 🌟</h3>
+      <p style="max-width: 600px; margin: 0 auto;">Agenda tu cita en segundos, horarios flexibles y atención personalizada. ¡Tu cambio de look te espera!</p>
+      <a href="https://wa.me/593987595039" class="btn-outline-gold"><i class="fab fa-whatsapp"></i> Agendar ahora →</a>
+      <div style="margin-top: 20px; font-size: 0.9rem;"><i class="fas fa-clock"></i> Respuesta inmediata por WhatsApp</div>
+    </div>
+  </section>
+
+  <!-- Ubicación y contacto con estilo -->
+  <section class="fade-up">
+    <div class="section-title"><i class="fas fa-map-pin"></i> Encuéntranos</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-line"><i class="fas fa-map-marker-alt"></i> <span>📍 Montecristi, Manabí · Zona Premium</span></div>
+        <div class="info-line"><i class="fas fa-phone-alt"></i> <span>📞 098 759 5039</span></div>
+        <div class="info-line"><i class="fab fa-instagram"></i> <span>@isacolors.ec</span></div>
+        <div class="info-line"><i class="far fa-clock"></i> <span>⏰ Mar - Sáb: 9am - 8pm / Dom: 10am - 3pm</span></div>
+        <hr style="border-color:#ff4d6d30; margin: 20px 0;">
+        <p style="font-style: italic;"><i class="fas fa-quote-left"></i> Estilo, confianza y un equipo que te mima.</p>
+      </div>
+      <div class="map-wrapper">
+        <iframe src="https://www.google.com/maps?q=Montecristi,+Manabi,+Ecuador&z=14&output=embed" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://wa.me/593987595039"><i class="fab fa-whatsapp"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p style="margin: 20px 0 0; opacity: 0.7;">© 2026 Isacolors • Donde la belleza se vuelve arte <i class="fas fa-heart" style="color:#ff6a88;"></i></p>
+</footer>
+
+<a href="https://wa.me/593987595039" class="whatsapp-float" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Intersection Observer para efecto fade-up más chido
+  const faders = document.querySelectorAll('.fade-up');
+  
+  const appearOptions = {
+    threshold: 0.2,
+    rootMargin: "0px 0px -20px 0px"
+  };
+  
+  const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+  
+  faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+  });
+  
+  // Pre-cargar pequeños detalles: añadimos efecto adicional en título
+  // también un console friendly solo para dinamismo
+  console.log("✨ Isacolors - belleza maximalista cargada ✨");
+  
+  // efecto hover parallax sutil en hero? ya está con zoom animado, pero opcional extra: 
+  // smooth para todo
+  document.querySelectorAll('.btn-glow, .btn-outline-gold').forEach(btn => {
+    btn.addEventListener('mouseenter', (e) => {
+      // small ripple mental, solo estilo
+    });
+  });
+  
+  // agregar un efecto de "sparkle" al cargar la página en el título (pequeño extra)
+  const heroTitle = document.querySelector('.hero h1');
+  if(heroTitle) {
+    setInterval(() => {
+      heroTitle.style.textShadow = '0 0 22px rgba(255, 100, 120, 0.7)';
+      setTimeout(() => {
+        heroTitle.style.textShadow = '0 0 20px rgba(255, 100, 120, 0.4)';
+      }, 400);
+    }, 2200);
+  }
+</script>
+</body>
+</html>
